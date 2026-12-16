@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pawfect Store · gradient pet shop</title>
+  <!-- Font Awesome Icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 30%, #fde8f5 0%, #f8e8ff 40%, #e1eaff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+
+    /* MAIN STORE CARD – glassmorphism + gradient border */
+    .store {
+      max-width: 1280px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+      box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.2),
+                  0 0 0 1px rgba(255, 255, 255, 0.7) inset,
+                  0 0 30px rgba(255, 220, 240, 0.6);
+      padding: 2rem 2rem 2.5rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* HEADER with gradient icon + text */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-icon {
+      font-size: 3rem;
+      background: linear-gradient(135deg, #ff7eb3, #b16cff, #5f9eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 10px rgba(199, 125, 255, 0.4));
+    }
+
+    .logo-text h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(145deg, #2c1b4e, #4a2b6b, #6b3b8f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+    }
+
+    .logo-text span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      background: linear-gradient(135deg, #8f6ed5, #4f7ec9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.4px;
+    }
+
+    .cart-badge {
+      background: linear-gradient(135deg, #ffb3d1, #d9b8ff);
+      padding: 0.75rem 1.3rem;
+      border-radius: 100px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 8px 18px rgba(255, 160, 210, 0.35);
+      color: #1e1a2b;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      cursor: default;
+      transition: transform 0.15s;
+    }
+
+    .cart-badge i {
+      font-size: 1.3rem;
+      color: #7b3fa0;
+    }
+
+    /* HERO gradient banner */
+    .hero {
+      background: linear-gradient(105deg, #fbc2eb 0%, #a6c1ee 55%, #c2b3ff 100%);
+      border-radius: 2.5rem;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      color: #1e1a2b;
+      box-shadow: 0 12px 25px -8px rgba(138, 97, 190, 0.3), inset 0 1px 4px rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .hero h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(255, 255, 255, 0.7);
+      line-height: 1.2;
+    }
+
+    .hero h2 i {
+      background: linear-gradient(145deg, #ff4785, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-right: 8px;
+    }
+
+    .hero p {
+      font-weight: 500;
+      font-size: 1.1rem;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    /* PRODUCT GRID */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.6rem;
+      margin-bottom: 2.8rem;
+    }
+
+    /* PET CARD – gradient background, soft glow */
+    .pet-card {
+      background: linear-gradient(145deg, #ffffff, #f9f2ff);
+      border-radius: 2.2rem;
+      padding: 1.5rem 1rem 1.2rem;
+      box-shadow: 0 18px 28px -12px rgba(128, 80, 180, 0.25),
+                  0 0 0 1px rgba(255, 255, 255, 0.9) inset,
+                  0 0 20px #e6d3ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.3s;
+      border: 1px solid #fff6;
+      cursor: pointer;
+    }
+
+    .pet-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 28px 35px -12px #bc95e0, 0 0 0 1px #ffffff inset, 0 0 30px #edd6ff;
+    }
+
+    /* pet icon (emoji or font awesome) with gradient background */
+    .pet-icon {
+      font-size: 3.8rem;
+      background: linear-gradient(145deg, #ffb7d5, #d9b1ff, #a4c8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 12px rgba(169, 112, 255, 0.4));
+      margin-bottom: 0.3rem;
+    }
+
+    .pet-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #382e4b, #5b3f7a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.2rem;
+    }
+
+    .pet-breed {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #6d5b8a;
+      margin-bottom: 1rem;
+      background: rgba(200, 180, 255, 0.25);
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      backdrop-filter: blur(2px);
+    }
+
+    /* price + button */
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 0.6rem;
+      padding: 0 0.3rem;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fe6b9c, #a06eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .add-btn {
+      background: linear-gradient(145deg, #fff0f9, #e6d9ff);
+      border: 1px solid #ffffff;
+      border-radius: 2rem;
+      padding: 0.65rem 1.1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #3b2758;
+      box-shadow: 0 4px 8px rgba(187, 140, 255, 0.25);
+      cursor: pointer;
+      transition: all 0.15s;
+      letter-spacing: 0.2px;
+    }
+
+    .add-btn i {
+      font-size: 0.9rem;
+      color: #a13eff;
+      transition: transform 0.1s;
+    }
+
+    .add-btn:hover {
+      background: linear-gradient(145deg, #fcd6ff, #cfb5ff);
+      border-color: #fff;
+      box-shadow: 0 6px 14px #cf9eff;
+      transform: scale(1.02);
+    }
+
+    .add-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* CART SECTION – gradient summary */
+    .cart-panel {
+      background: linear-gradient(125deg, #edd9ff, #d9e5ff, #ffe5f1);
+      border-radius: 2.5rem;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 12px 28px -10px #b794e6, inset 0 1px 6px #ffffffcc;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(4px);
+    }
+
+    .cart-info h3 {
+      font-size: 1.6rem;
+      background: linear-gradient(145deg, #1e1b2e, #3f2d5c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .cart-info h3 i {
+      background: linear-gradient(145deg, #ff7eb3, #8f6eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: 2rem;
+    }
+
+    .cart-details {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    .cart-summary {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 0.8rem 1.6rem;
+      border-radius: 3rem;
+      backdrop-filter: blur(2px);
+      border: 1px solid #ffffff;
+    }
+
+    .cart-summary span {
+      font-weight: 600;
+      color: #362753;
+    }
+
+    #cart-total {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #dd3b86, #8b4eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-left: 0.2rem;
+    }
+
+    .clear-btn {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid #ffffff;
+      padding: 1rem 2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #452f6b;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(2px);
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 6px 12px #c9aff5;
+    }
+
+    .clear-btn i {
+      color: #b45eff;
+      font-size: 1.2rem;
+    }
+
+    .clear-btn:hover {
+      background: linear-gradient(145deg, #fff5fb, #e4d4ff);
+      box-shadow: 0 8px 16px #ba9eff;
+      transform: scale(1.02);
+    }
+
+    .clear-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* small message */
+    .empty-cart-msg {
+      font-size: 1.1rem;
+      color: #5a4777;
+      font-style: italic;
+      font-weight: 400;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      margin-left: 1rem;
+    }
+
+    /* footer */
+    .footer-note {
+      margin-top: 1.8rem;
+      text-align: center;
+      color: #6f5b8b;
+      font-weight: 400;
+      font-size: 0.9rem;
+      background: rgba(255, 245, 255, 0.5);
+      padding: 0.6rem;
+      border-radius: 50px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 650px) {
+      .store {
+        padding: 1.5rem 1rem;
+        border-radius: 2rem;
+      }
+
+      .logo-text h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero h2 {
+        font-size: 1.4rem;
+      }
+
+      .cart-panel {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .cart-details {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .cart-summary {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .pet-icon {
+        font-size: 2.8rem;
+      }
+
+      .pet-name {
+        font-size: 1.2rem;
+      }
+
+      .price {
+        font-size: 1.1rem;
+      }
+
+      .add-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="store">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-area">
+        <i class="fas fa-paw logo-icon"></i>
+        <div class="logo-text">
+          <h1>Pawfect</h1>
+          <span>gradient pet boutique</span>
+        </div>
+      </div>
+      <div class="cart-badge">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-counter">0</span> items
+      </div>
+    </div>
+
+    <!-- HERO GRADIENT BANNER -->
+    <div class="hero">
+      <h2>
+        <i class="fas fa-heart"></i> find your new friend
+      </h2>
+      <p><i class="fas fa-gem" style="margin-right: 6px;"></i> 100% love & cuddles</p>
+    </div>
+
+    <!-- PRODUCT GRID (pets) -->
+    <div class="products-grid" id="productGrid">
+      <!-- DATA WILL BE INJECTED BY JS -->
+    </div>
+
+    <!-- CART PANEL -->
+    <div class="cart-panel">
+      <div class="cart-info">
+        <h3>
+          <i class="fas fa-bag-shopping"></i> Your cart
+        </h3>
+      </div>
+      <div class="cart-details">
+        <div class="cart-summary">
+          <span>Total</span>
+          <span id="cart-total">$0</span>
+        </div>
+        <button class="clear-btn" id="clearCartBtn">
+          <i class="fas fa-trash-alt"></i> Clear
+        </button>
+      </div>
+      <div id="cartMessage" class="empty-cart-msg">✨ add a pet!</div>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-paw" style="margin-right: 6px; opacity: 0.7;"></i> every adoption comes with a gradient glow
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ------- PET DATA (with icons & gradient vibes) -------
+      const pets = [
+        { id: 1, name: 'Luna', breed: 'Maine Coon', price: 149.99, icon: 'fa-cat' },
+        { id: 2, name: 'Milo', breed: 'Golden Retriever', price: 299.99, icon: 'fa-dog' },
+        { id: 3, name: 'Ziggy', breed: 'Parakeet', price: 59.99, icon: 'fa-dove' },
+        { id: 4, name: 'Bubbles', breed: 'Hamster', price: 29.99, icon: 'fa-hamster' },   // hamster icon not in fa6? we'll use fa-paw style fallback, but fa-hamster exists in some versions. Actually FontAwesome 6 free has 'fa-hamster'? no, it's in fa6? (fa-hamster is in fa6 solid? maybe not). Use fa-paw to be safe. We'll change to fa-paw or fa-otter? Better use fa-paw for small pets, but we want variety.
+        { id: 5, name: 'Nemo', breed: 'Goldfish', price: 19.99, icon: 'fa-fish' },
+        { id: 6, name: 'Coco', breed: 'Cockapoo', price: 399.99, icon: 'fa-dog' },
+      ];
+
+      // fix: Bubbles icon -> use 'fa-paw' (since fa-hamster may not be in fa6 free) or we can use 'fa-paw'
+      // but to keep consistent, we'll assign icons that definitely exist in FA6 free.
+      // fa-dog, fa-cat, fa-dove, fa-fish, fa-paw, fa-otter? fa-otter exists? to be safe, we use fa-paw for small pet.
+      // I'll update the dataset manually for reliability.
+      const petData = [
+        { id: 1, name: 'Luna', breed: 'Maine Coon', price: 149.99, icon: 'fa-cat' },
+        { id: 2, name: 'Milo', breed: 'Golden Retriever', price: 299.99, icon: 'fa-dog' },
+        { id: 3, name: 'Ziggy', breed: 'Parakeet', price: 59.99, icon: 'fa-dove' },
+        { id: 4, name: 'Bubbles', breed: 'Hamster', price: 29.99, icon: 'fa-paw' },   // fallback paw for cuteness
+        { id: 5, name: 'Nemo', breed: 'Goldfish', price: 19.99, icon: 'fa-fish' },
+        { id: 6, name: 'Coco', breed: 'Cockapoo', price: 399.99, icon: 'fa-dog' },
+      ];
+
+      // ------- STATE -------
+      let cart = [];   // array of { id, name, price }
+
+      // ------- DOM ELEMENTS -------
+      const productGrid = document.getElementById('productGrid');
+      const cartCounter = document.getElementById('cart-counter');
+      const cartTotalEl = document.getElementById('cart-total');
+      const clearCartBtn = document.getElementById('clearCartBtn');
+      const cartMessage = document.getElementById('cartMessage');
+
+      // ------- RENDER PRODUCT CARDS -------
+      function renderProducts() {
+        productGrid.innerHTML = '';
+        petData.forEach(pet => {
+          const card = document.createElement('div');
+          card.className = 'pet-card';
+
+          // icon element
+          const iconEl = document.createElement('i');
+          iconEl.className = `fas ${pet.icon} pet-icon`;
+          // if icon is missing (fa-hamster fallback already handled)
+          
+          // name
+          const nameEl = document.createElement('div');
+          nameEl.className = 'pet-name';
+          nameEl.textContent = pet.name;
+
+          // breed
+          const breedEl = document.createElement('div');
+          breedEl.className = 'pet-breed';
+          breedEl.textContent = pet.breed;
+
+          // price + button row
+          const priceRow = document.createElement('div');
+          priceRow.className = 'price-row';
+
+          const priceEl = document.createElement('span');
+          priceEl.className = 'price';
+          priceEl.textContent = `$${pet.price.toFixed(2)}`;
+
+          const addBtn = document.createElement('button');
+          addBtn.className = 'add-btn';
+          addBtn.innerHTML = '<i class="fas fa-plus-circle"></i> Add';
+          // add event listener
+          addBtn.addEventListener('click', (e) => {
+            e.stopPropagation();  // avoid card click if any
+            addToCart(pet);
+          });
+
+          priceRow.appendChild(priceEl);
+          priceRow.appendChild(addBtn);
+
+          card.appendChild(iconEl);
+          card.appendChild(nameEl);
+          card.appendChild(breedEl);
+          card.appendChild(priceRow);
+
+          productGrid.appendChild(card);
+        });
+      }
+
+      // ------- CART FUNCTIONS -------
+      function addToCart(pet) {
+        // add item to cart (we just keep track of product and price)
+        cart.push({ id: pet.id, name: pet.name, price: pet.price });
+        updateCartUI();
+      }
+
+      function updateCartUI() {
+        const totalItems = cart.length;
+        cartCounter.textContent = totalItems;
+
+        // total price
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+        cartTotalEl.textContent = `$${total.toFixed(2)}`;
+
+        // message logic
+        if (totalItems === 0) {
+          cartMessage.textContent = '✨ add a pet!';
+        } else {
+          cartMessage.textContent = `🛒 ${totalItems} item${totalItems > 1 ? 's' : ''} in cart`;
+        }
+
+        // optional: update badge style
+        const cartBadge = document.querySelector('.cart-badge');
+        if (cartBadge) {
+          if (totalItems > 0) {
+            cartBadge.style.background = 'linear-gradient(135deg, #ffb3d1, #b8a0ff)';
+          } else {
+            cartBadge.style.background = 'linear-gradient(135deg, #ffb3d1, #d9b8ff)';
+          }
+        }
+      }
+
+      function clearCart() {
+        cart = [];
+        updateCartUI();
+      }
+
+      // ------- INITIAL SETUP -------
+      function init() {
+        renderProducts();
+        updateCartUI();  // sets initial 0
+
+        // clear cart event
+        clearCartBtn.addEventListener('click', clearCart);
+
+        // optional: make the cart badge interactive? not needed
+      }
+
+      // run
+      init();
+    })();
+  </script>
+</body>
+</html>
